@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindCare - Mental Health Platform for Students</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Navigation Header -->
+    <header class="header" id="header">
+        <div class="container">
+            <div class="nav-container">
+                <div class="logo">
+                    <h2>🧠 MindCare</h2>
+                </div>
+                <nav class="nav-menu" id="navMenu">
+                    <button class="nav-item" onclick="showSection('dashboard')">Dashboard</button>
+                    <button class="nav-item" onclick="showSection('chat')" id="chatNav">AI Chat</button>
+                    <button class="nav-item" onclick="showSection('booking')" id="bookingNav">Book Session</button>
+                    <button class="nav-item" onclick="showSection('forum')" id="forumNav">Peer Support</button>
+                    <button class="nav-item" onclick="showSection('resources')" id="resourcesNav">Resources</button>
+                    <button class="nav-item admin-only" onclick="showSection('admin')" id="adminNav">Admin</button>
+                    <button class="nav-item counselor-only" onclick="showSection('counselor')" id="counselorNav">Counselor Portal</button>
+                </nav>
+                <div class="nav-actions">
+                    <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">🌙</button>
+                    <button class="btn btn--outline btn--sm" onclick="logout()" id="logoutBtn">Logout</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Landing Page -->
+    <section id="landing" class="section active">
+        <div class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <h1>Your Mental Health Matters</h1>
+                    <p>A comprehensive platform designed specifically for students to access mental health support, connect with counselors, and build a supportive community.</p>
+                    <div class="hero-actions">
+                        <button class="btn btn--primary btn--lg" onclick="showModal('loginModal')">Get Started</button>
+                        <button class="btn btn--outline btn--lg" onclick="showModal('registerModal')">Join Community</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="features">
+            <div class="container">
+                <h2>Our Services</h2>
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">🤖</div>
+                        <h3>AI Mental Health Assistant</h3>
+                        <p>24/7 AI-powered support for immediate guidance and coping strategies</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">👨‍⚕️</div>
+                        <h3>Professional Counseling</h3>
+                        <p>Book sessions with licensed mental health professionals</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">💬</div>
+                        <h3>Peer Support Community</h3>
+                        <p>Connect with fellow students facing similar challenges</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">📚</div>
+                        <h3>Resource Library</h3>
+                        <p>Access videos, guides, and self-assessment tools</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Student Dashboard -->
+    <section id="dashboard" class="section">
+        <div class="container">
+            <div class="dashboard-header">
+                <h1>Welcome back, <span id="userName"></span></h1>
+                <p>How are you feeling today?</p>
+            </div>
+            
+            <div class="dashboard-grid">
+                <div class="card dashboard-card" onclick="showSection('chat')">
+                    <div class="card__body">
+                        <div class="dashboard-icon">🤖</div>
+                        <h3>AI Mental Health Chat</h3>
+                        <p>Talk to our AI assistant for immediate support</p>
+                        <span class="status status--success">Available 24/7</span>
+                    </div>
+                </div>
+                
+                <div class="card dashboard-card" onclick="showSection('booking')">
+                    <div class="card__body">
+                        <div class="dashboard-icon">📅</div>
+                        <h3>Book Counseling Session</h3>
+                        <p>Schedule time with a professional counselor</p>
+                        <span class="status status--info">Next available: Today 2 PM</span>
+                    </div>
+                </div>
+                
+                <div class="card dashboard-card" onclick="showSection('forum')">
+                    <div class="card__body">
+                        <div class="dashboard-icon">💬</div>
+                        <h3>Peer Support Forum</h3>
+                        <p>Connect with other students anonymously</p>
+                        <span class="status status--warning">5 new discussions</span>
+                    </div>
+                </div>
+                
+                <div class="card dashboard-card" onclick="showSection('resources')">
+                    <div class="card__body">
+                        <div class="dashboard-icon">📚</div>
+                        <h3>Mental Health Resources</h3>
+                        <p>Videos, guides, and self-assessments</p>
+                        <span class="status status--info">20+ resources available</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="quick-actions">
+                <h2>Quick Actions</h2>
+                <div class="mood-tracker">
+                    <h3>Daily Mood Check-in</h3>
+                    <div class="mood-options">
+                        <button class="mood-btn" data-mood="great">😊 Great</button>
+                        <button class="mood-btn" data-mood="good">🙂 Good</button>
+                        <button class="mood-btn" data-mood="okay">😐 Okay</button>
+                        <button class="mood-btn" data-mood="sad">😔 Sad</button>
+                        <button class="mood-btn" data-mood="anxious">😰 Anxious</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Chatbot Interface -->
+    <section id="chat" class="section">
+        <div class="container">
+            <div class="chat-container">
+                <div class="chat-header">
+                    <h2>🤖 AI Mental Health Assistant</h2>
+                    <div class="chat-status">
+                        <span class="status status--success">Online</span>
+                    </div>
+                </div>
+                
+                <div class="chat-messages" id="chatMessages">
+                    <!-- Messages will be dynamically inserted here -->
+                </div>
+                
+                <div class="chat-input-container">
+                    <div class="crisis-warning" id="crisisWarning" style="display: none;">
+                        <p>⚠️ We detected you might be in crisis. Would you like to speak with a counselor immediately?</p>
+                        <button class="btn btn--primary btn--sm" onclick="escalateToHuman()">Connect with Counselor</button>
+                    </div>
+                    <form class="chat-form" onsubmit="sendMessage(event)">
+                        <input type="text" id="chatInput" placeholder="Type your message..." class="form-control" required>
+                        <button type="submit" class="btn btn--primary">Send</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking System -->
+    <section id="booking" class="section">
+        <div class="container">
+            <h1>Book a Counseling Session</h1>
+            
+            <div class="booking-grid">
+                <div class="counselor-selection">
+                    <h2>Choose Your Counselor</h2>
+                    <div class="counselor-list" id="counselorList">
+                        <!-- Counselors will be dynamically inserted -->
+                    </div>
+                </div>
+                
+                <div class="appointment-booking">
+                    <h2>Select Date & Time</h2>
+                    <form class="booking-form" onsubmit="bookAppointment(event)">
+                        <div class="form-group">
+                            <label class="form-label">Appointment Type</label>
+                            <select class="form-control" id="appointmentType" required>
+                                <option value="">Select type</option>
+                                <option value="video">Video Call</option>
+                                <option value="in-person">In-Person</option>
+                                <option value="anonymous">Anonymous Chat</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Preferred Date</label>
+                            <input type="date" class="form-control" id="appointmentDate" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Preferred Time</label>
+                            <select class="form-control" id="appointmentTime" required>
+                                <option value="">Select time</option>
+                                <option value="09:00">9:00 AM</option>
+                                <option value="10:00">10:00 AM</option>
+                                <option value="11:00">11:00 AM</option>
+                                <option value="14:00">2:00 PM</option>
+                                <option value="15:00">3:00 PM</option>
+                                <option value="16:00">4:00 PM</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Brief Description (Optional)</label>
+                            <textarea class="form-control" placeholder="What would you like to discuss?"></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn btn--primary btn--full-width">Book Appointment</button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="upcoming-appointments">
+                <h2>Your Upcoming Appointments</h2>
+                <div class="appointment-list" id="appointmentList">
+                    <!-- Appointments will be dynamically inserted -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Peer Support Forum -->
+    <section id="forum" class="section">
+        <div class="container">
+            <div class="forum-header">
+                <h1>Peer Support Community</h1>
+                <button class="btn btn--primary" onclick="showModal('newPostModal')">Start New Discussion</button>
+            </div>
+            
+            <div class="forum-categories">
+                <button class="category-btn active" data-category="all">All Topics</button>
+                <button class="category-btn" data-category="anxiety">Anxiety</button>
+                <button class="category-btn" data-category="depression">Depression</button>
+                <button class="category-btn" data-category="academic-stress">Academic Stress</button>
+                <button class="category-btn" data-category="relationships">Relationships</button>
+            </div>
+            
+            <div class="forum-posts" id="forumPosts">
+                <!-- Forum posts will be dynamically inserted -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Resource Hub -->
+    <section id="resources" class="section">
+        <div class="container">
+            <h1>Mental Health Resources</h1>
+            
+            <div class="resource-categories">
+                <button class="category-btn active" data-category="all">All Resources</button>
+                <button class="category-btn" data-category="video">Videos</button>
+                <button class="category-btn" data-category="audio">Audio</button>
+                <button class="category-btn" data-category="assessment">Self-Assessments</button>
+                <button class="category-btn" data-category="guide">Guides</button>
+            </div>
+            
+            <div class="resource-grid" id="resourceGrid">
+                <!-- Resources will be dynamically inserted -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Admin Dashboard -->
+    <section id="admin" class="section admin-only">
+        <div class="container">
+            <h1>Admin Dashboard</h1>
+            
+            <div class="admin-stats">
+                <div class="stat-card">
+                    <h3>Total Users</h3>
+                    <div class="stat-number">1,245</div>
+                    <div class="stat-change">+8% this month</div>
+                </div>
+                <div class="stat-card">
+                    <h3>Active Users</h3>
+                    <div class="stat-number">892</div>
+                    <div class="stat-change">+12% this month</div>
+                </div>
+                <div class="stat-card">
+                    <h3>Appointments</h3>
+                    <div class="stat-number">156</div>
+                    <div class="stat-change">+5% this month</div>
+                </div>
+                <div class="stat-card crisis">
+                    <h3>Crisis Alerts</h3>
+                    <div class="stat-number">3</div>
+                    <div class="stat-change">Needs attention</div>
+                </div>
+            </div>
+            
+            <div class="admin-charts">
+                <div class="chart-container">
+                    <h3>Monthly Trends</h3>
+                    <div style="position: relative; height: 300px;">
+                        <canvas id="trendsChart"></canvas>
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <h3>Most Accessed Resources</h3>
+                    <div style="position: relative; height: 300px;">
+                        <canvas id="resourcesChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Counselor Portal -->
+    <section id="counselor" class="section counselor-only">
+        <div class="container">
+            <h1>Counselor Portal</h1>
+            
+            <div class="counselor-grid">
+                <div class="schedule-section">
+                    <h2>Today's Schedule</h2>
+                    <div class="schedule-list" id="counselorSchedule">
+                        <!-- Schedule will be dynamically inserted -->
+                    </div>
+                </div>
+                
+                <div class="alerts-section">
+                    <h2>Crisis Alerts</h2>
+                    <div class="alert-list" id="crisisAlerts">
+                        <div class="alert-item urgent">
+                            <div class="alert-content">
+                                <h4>Student #1247</h4>
+                                <p>Expressed suicidal ideation in AI chat</p>
+                                <span class="alert-time">2 minutes ago</span>
+                            </div>
+                            <button class="btn btn--primary btn--sm">Respond</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Login to MindCare</h2>
+                <button class="modal-close" onclick="hideModal('loginModal')">&times;</button>
+            </div>
+            <form class="login-form" onsubmit="login(event)">
+                <div class="form-group">
+                    <label class="form-label">Email</label>
+                    <input type="email" class="form-control" id="loginEmail" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Password</label>
+                    <input type="password" class="form-control" id="loginPassword" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Login as</label>
+                    <select class="form-control" id="loginRole" required>
+                        <option value="student">Student</option>
+                        <option value="counselor">Counselor</option>
+                        <option value="admin">Admin</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn--primary btn--full-width">Login</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div id="registerModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Join MindCare</h2>
+                <button class="modal-close" onclick="hideModal('registerModal')">&times;</button>
+            </div>
+            <form class="register-form" onsubmit="register(event)">
+                <div class="form-group">
+                    <label class="form-label">Full Name</label>
+                    <input type="text" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Email</label>
+                    <input type="email" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Password</label>
+                    <input type="password" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">I am a</label>
+                    <select class="form-control" required>
+                        <option value="student">Student</option>
+                        <option value="counselor">Counselor</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn--primary btn--full-width">Create Account</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- New Post Modal -->
+    <div id="newPostModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Start New Discussion</h2>
+                <button class="modal-close" onclick="hideModal('newPostModal')">&times;</button>
+            </div>
+            <form class="post-form" onsubmit="createPost(event)">
+                <div class="form-group">
+                    <label class="form-label">Topic Category</label>
+                    <select class="form-control" required>
+                        <option value="anxiety">Anxiety</option>
+                        <option value="depression">Depression</option>
+                        <option value="academic-stress">Academic Stress</option>
+                        <option value="relationships">Relationships</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Title</label>
+                    <input type="text" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Content</label>
+                    <textarea class="form-control" rows="5" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" checked> Post anonymously
+                    </label>
+                </div>
+                <button type="submit" class="btn btn--primary btn--full-width">Create Post</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
